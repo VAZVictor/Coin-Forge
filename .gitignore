@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# Local data and secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+clicker/backend/data/
+
+# Editors, AI assistants, OS
+.vscode/
+.idea/
+.claude/
+.gemini/
+AGENTS.md
+copilot-instructions.md
+.DS_Store
+Thumbs.db
+
+# Transfer files
+*.bundle
