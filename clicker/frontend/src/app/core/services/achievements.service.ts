@@ -13,7 +13,7 @@ const DEFINITIONS: AchievementDefinition[] = [
   { id: 'firstFortune', name: 'First Fortune', description: 'Earn 1,000 coins in total.', icon: 'paid', tier: 'bronze' },
   { id: 'millionaire', name: 'Millionaire', description: 'Earn 1,000,000 coins in total.', icon: 'account_balance_wallet', tier: 'bronze' },
   { id: 'billionaire', name: 'Billionaire', description: 'Earn 1,000,000,000 coins in total.', icon: 'diamond', tier: 'silver' },
-  { id: 'elonMusk', name: 'Elon Musk', description: 'Earn 1,000,000,000,000 coins in total. You are now the richest Person on the Planet', icon: 'savings', tier: 'gold' },
+  { id: 'elonMusk', name: 'Cyber Musk', description: 'Earn 1,000,000,000,000 coins in total. You are now the richest Person on the Planet', icon: 'savings', tier: 'gold' },
   { id: 'nice', name: 'Nice.', description: 'Earn 69,420 coins in total. Nice.', icon: 'sentiment_satisfied', tier: 'bronze' },
   { id: 'numberGoUp', name: 'Number Go Up', description: 'Earn 1,000,000,000,000,000 coins in total. The number went up.', icon: 'trending_up', tier: 'gold' },
   { id: 'existentialDread', name: 'Existential Dread', description: 'Earn 1e50 coins. You have more money than atoms in the universe. What now?', icon: 'cloud', tier: 'gold' },
