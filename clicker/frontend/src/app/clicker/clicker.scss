@@ -13,8 +13,6 @@
 .mainClickButton:hover { border-color: #b8d4e5; background: #386987; transform: translateY(-2px); }
 .mainClickButton:active { transform: translateY(0); }
 .mainClickButton .material-icons { font-size: clamp(4rem, 7vw, 5.4rem); }
-.vipFaceButton { overflow: hidden; padding: 0; }
-.vipFaceButton img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; pointer-events: none; }
 .bonusOrb { position: absolute; z-index: 8; top: 50%; left: 50%; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #bd7d9b; border-radius: 50%; color: #f2d6e1; background: #3b2536; transform: translate(calc(-50% + var(--ox, 0px)), calc(-50% + var(--oy, 0px))); animation: bonusOrbPop 220ms ease; }
 .bonusOrb .material-icons { font-size: 18px; }
 .comboBadge { display: grid; min-width: 86px; justify-items: center; gap: 5px; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: 4px; opacity: .45; background: #0a141e; font-family: ui-monospace, monospace; transition: opacity var(--transition-fast); }

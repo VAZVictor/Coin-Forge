@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { GameLayout } from './game-layout/game-layout';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrls: ['./app.scss']
+  imports: [GameLayout],
+  template: '<app-game-layout />',
+  styleUrl: './app.scss'
 })
-export class App { }
+export class App {}
