@@ -5,6 +5,8 @@ export const SAVE_SCHEMA_VERSION = 1;
 export interface SaveFile {
   schemaVersion: number;
   updatedAt: number;
+  /** Set on a freshly imported save, so the reload does not count as time away. */
+  imported?: boolean;
   payload: GameSavePayload;
 }
 

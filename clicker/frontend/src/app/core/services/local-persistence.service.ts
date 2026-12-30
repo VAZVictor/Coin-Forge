@@ -65,9 +65,9 @@ export class LocalPersistenceService {
     }
   }
 
-  /** Replaces the stored save and reloads. The time of import counts as the save time. */
+  /** Replaces the stored save and reloads. An import never pays offline earnings. */
   importSave(save: SaveFile): boolean {
-    const stored = this.write(SAVE_KEY, serializeSave({ ...save, updatedAt: Date.now() }));
+    const stored = this.write(SAVE_KEY, serializeSave({ ...save, updatedAt: Date.now(), imported: true }));
     if (stored) this.reloadAfterStorageChange();
     return stored;
   }
@@ -113,6 +113,11 @@ export class LocalPersistenceService {
       }
 
       this.gameState.loadState(save.payload);
+      if (save.imported) {
+        this.save();
+        return;
+      }
+
       const gained = this.gameState.applyOfflineProgress((Date.now() - save.updatedAt) / 1000);
       if (gained > 0) this.lastOfflineGain.set(gained);
     } catch {

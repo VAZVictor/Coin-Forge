@@ -131,6 +131,8 @@ describe('LocalPersistenceService', () => {
     window.dispatchEvent(new Event('beforeunload'));
 
     expect(reload).toHaveBeenCalled();
+    vi.advanceTimersByTime(0);
+    vi.setSystemTime(Date.now() + 5000);
     expect(restart().game.serializeState()).toEqual(before);
   });
 
