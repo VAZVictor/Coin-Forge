@@ -134,6 +134,22 @@ describe('LocalPersistenceService', () => {
     expect(restart().game.serializeState()).toEqual(before);
   });
 
+  it('gives a fresh game after a hard reset, then accepts the export again', () => {
+    const { game, persistence } = start();
+    game.coins.set(777);
+    const before = game.serializeState();
+    const exported = persistence.exportSave();
+    persistence.save();
+
+    expect(persistence.hardReset()).toBe(true);
+    window.dispatchEvent(new Event('beforeunload'));
+    const fresh = restart();
+    expect(fresh.game.coins()).toBe(0);
+
+    fresh.persistence.importSave(fresh.persistence.readExport(exported)!);
+    expect(restart().game.serializeState()).toEqual(before);
+  });
+
   it('rejects invalid import strings', () => {
     const { persistence } = start();
 

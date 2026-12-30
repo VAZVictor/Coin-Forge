@@ -7,6 +7,7 @@ import {
   viewChild
 } from '@angular/core';
 import { LocalPersistenceService } from '../core/services/local-persistence.service';
+import { SettingsService } from '../core/services/settings.service';
 import { SaveFile } from '../core/services/save-codec';
 
 @Component({
@@ -17,16 +18,20 @@ import { SaveFile } from '../core/services/save-codec';
 })
 export class Settings {
   private readonly persistence = inject(LocalPersistenceService);
+  protected readonly settings = inject(SettingsService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected readonly exported = signal('');
   protected readonly pendingImport = signal<SaveFile | null>(null);
   protected readonly message = signal('');
+  /** 0: idle, 1: first confirmation, 2: final confirmation. */
+  protected readonly resetStep = signal(0);
 
   protected open(): void {
     this.exported.set('');
     this.pendingImport.set(null);
     this.message.set('');
+    this.resetStep.set(0);
     this.dialog().nativeElement.showModal();
   }
 
@@ -58,6 +63,12 @@ export class Settings {
     const save = this.pendingImport();
     if (save && !this.persistence.importSave(save)) {
       this.message.set('The browser blocked storage, so nothing was imported.');
+    }
+  }
+
+  protected onHardReset(): void {
+    if (!this.persistence.hardReset()) {
+      this.message.set('The browser blocked storage, so nothing was reset.');
     }
   }
 

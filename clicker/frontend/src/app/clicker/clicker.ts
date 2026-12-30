@@ -12,6 +12,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { GameStateService } from '../core/services/gameState.service';
+import { SettingsService } from '../core/services/settings.service';
 import { NumberFormatService } from '../core/services/numberFormat.service';
 
 const SHAKE_EVERY_N_CLICKS = 10;
@@ -49,6 +50,7 @@ export class Clicker {
   protected readonly gameState = inject(GameStateService);
   protected readonly numberFormat = inject(NumberFormatService);
 
+  protected readonly settings = inject(SettingsService);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly renderer = inject(Renderer2);
   private readonly destroyRef = inject(DestroyRef);

@@ -49,3 +49,4 @@ a { color: inherit; }
 ::-webkit-scrollbar-track { background: #081019; }
 ::-webkit-scrollbar-thumb { border: 3px solid #081019; border-radius: 99px; background: #36566b; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; } }
+.reducedMotion *, .reducedMotion *::before, .reducedMotion *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 1ms !important; }

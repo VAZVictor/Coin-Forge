@@ -76,6 +76,17 @@ export class LocalPersistenceService {
     this.lastOfflineGain.set(null);
   }
 
+  hardReset(): boolean {
+    try {
+      localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(CORRUPT_SAVE_KEY);
+    } catch {
+      return false;
+    }
+    this.reloadAfterStorageChange();
+    return true;
+  }
+
   private reloadAfterStorageChange(): void {
     this.isSavingSuspended = true;
     this.reloadPage();
