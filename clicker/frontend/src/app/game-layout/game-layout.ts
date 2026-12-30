@@ -11,6 +11,7 @@ import { Achievements } from '../achievements/achievements';
 import { AchievementToast } from '../achievement-toast/achievement-toast';
 import { LocalPersistenceService } from '../core/services/local-persistence.service';
 import { NumberFormatService } from '../core/services/numberFormat.service';
+import { Settings } from '../settings/settings';
 import { CopyrightNotice } from '../copyright-notice/copyright-notice';
 
 @Component({
@@ -27,7 +28,8 @@ import { CopyrightNotice } from '../copyright-notice/copyright-notice';
     Abdication,
     Achievements,
     AchievementToast,
-    CopyrightNotice
+    CopyrightNotice,
+    Settings
   ],
   templateUrl: './game-layout.html',
   styleUrls: ['./game-layout.scss']

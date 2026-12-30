@@ -1,16 +1,26 @@
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, InjectionToken, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { GameStateService } from './gameState.service';
-import { SAVE_SCHEMA_VERSION, parseSave, serializeSave } from './save-codec';
+import { SAVE_SCHEMA_VERSION, SaveFile, parseSave, serializeSave } from './save-codec';
 
 export const SAVE_KEY = 'coinforge.save.v1';
 export const CORRUPT_SAVE_KEY = 'coinforge.save.corrupt';
 const AUTOSAVE_INTERVAL_MS = 10000;
 
+export const RELOAD_PAGE = new InjectionToken<() => void>('reloadPage', {
+  factory: () => {
+    const document = inject(DOCUMENT);
+    return () => document.defaultView!.location.reload();
+  }
+});
+
 @Injectable({ providedIn: 'root' })
 export class LocalPersistenceService {
   private readonly gameState = inject(GameStateService);
   private readonly document = inject(DOCUMENT);
+  private readonly reloadPage = inject(RELOAD_PAGE);
+  /** Set before a reload so the unload handlers cannot overwrite what was just stored. */
+  private isSavingSuspended = false;
 
   /** Coins gained while the game was closed, shown once as a welcome back banner. */
   readonly lastOfflineGain = signal<number | null>(null);
@@ -39,11 +49,36 @@ export class LocalPersistenceService {
   }
 
   save(): void {
-    this.write(SAVE_KEY, this.snapshot());
+    if (!this.isSavingSuspended) this.write(SAVE_KEY, this.snapshot());
+  }
+
+  exportSave(): string {
+    return btoa(this.snapshot());
+  }
+
+  /** Decodes an exported string, or returns null if it is not a valid save. */
+  readExport(text: string): SaveFile | null {
+    try {
+      return parseSave(atob(text.replace(/\s/g, '')));
+    } catch {
+      return null;
+    }
+  }
+
+  /** Replaces the stored save and reloads. The time of import counts as the save time. */
+  importSave(save: SaveFile): boolean {
+    const stored = this.write(SAVE_KEY, serializeSave({ ...save, updatedAt: Date.now() }));
+    if (stored) this.reloadAfterStorageChange();
+    return stored;
   }
 
   dismissOfflineBanner(): void {
     this.lastOfflineGain.set(null);
+  }
+
+  private reloadAfterStorageChange(): void {
+    this.isSavingSuspended = true;
+    this.reloadPage();
   }
 
   private snapshot(): string {

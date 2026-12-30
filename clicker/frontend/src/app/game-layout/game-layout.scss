@@ -3,10 +3,6 @@
 .gameHeader { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 66px; padding: 12px 14px 12px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
 .gameTitle { margin: 0; color: var(--color-ink); font-family: "Space Grotesk", sans-serif; font-size: clamp(1.15rem, 2.5vw, 1.48rem); font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
 .gameTitle .dot { color: var(--color-bloom); }
-.accountBar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.accountEmail { max-width: min(32vw, 270px); overflow: hidden; padding: 7px 10px; border-left: 1px solid var(--color-border); color: var(--color-ink-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
-.logoutButton { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--color-border-strong); border-radius: 4px; color: var(--color-ink); background: transparent; font-size: .72rem; font-weight: 700; }
-.logoutButton:hover { border-color: var(--color-bloom); color: #e5b2c5; background: var(--color-bloom-soft); }
 .offlineBanner { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 12px; border: 1px solid #405f74; border-radius: var(--radius-sm); color: #b8d4e5; background: #102435; font-size: .8rem; }
 .offlineBannerDismiss { border: 0; color: #b8d4e5; background: transparent; }
 .gameMain { display: grid; grid-template-columns: minmax(330px, .92fr) minmax(450px, 1.08fr); align-items: stretch; gap: 14px; width: 100%; }
@@ -22,4 +18,4 @@
 .sidePanels app-task { grid-column: 1 / -1; grid-row: 5; min-height: 0; }
 .gameFooter { display: flex; justify-content: center; padding-top: 2px; }
 @media (max-width: 960px) { .gameMain { grid-template-columns: 1fr; } .sidePanels { grid-template-rows: none; } .sidePanels > * { grid-column: auto !important; grid-row: auto !important; } .sidePanels app-upgrade-list, .sidePanels app-abdication, .sidePanels app-task { grid-column: 1 / -1 !important; } }
-@media (max-width: 620px) { .gameLayout { padding: 10px; } .gameHeader { grid-template-columns: 1fr; gap: 8px; } .accountBar { justify-content: space-between; } .accountEmail { max-width: 190px; padding-left: 0; border-left: 0; } .sidePanels { grid-template-columns: 1fr; } .sidePanels > *, .sidePanels app-upgrade-list, .sidePanels app-abdication, .sidePanels app-task { grid-column: auto !important; } }
+@media (max-width: 620px) { .gameLayout { padding: 10px; } .sidePanels { grid-template-columns: 1fr; } .sidePanels > *, .sidePanels app-upgrade-list, .sidePanels app-abdication, .sidePanels app-task { grid-column: auto !important; } }

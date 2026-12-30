@@ -1,10 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { GameStateService } from './gameState.service';
-import { CORRUPT_SAVE_KEY, LocalPersistenceService, SAVE_KEY } from './local-persistence.service';
+import {
+  CORRUPT_SAVE_KEY,
+  LocalPersistenceService,
+  RELOAD_PAGE,
+  SAVE_KEY
+} from './local-persistence.service';
 
 const NOW = new Date('2026-01-10T12:00:00Z').getTime();
 
+const reload = vi.fn();
+
 function start() {
+  TestBed.configureTestingModule({ providers: [{ provide: RELOAD_PAGE, useValue: reload }] });
   const game = TestBed.inject(GameStateService);
   const persistence = TestBed.inject(LocalPersistenceService);
   return { game, persistence };
@@ -107,6 +115,31 @@ describe('LocalPersistenceService', () => {
     storeSaveAged(72 * 3600);
 
     expect(restart().game.coins()).toBeCloseTo(24 * 3600);
+  });
+
+  it('imports an export as the exact state, without offline earnings', () => {
+    const { game, persistence } = start();
+    game.coins.set(5000);
+    game.souls.set(Infinity);
+    game.upgrades.update(list => list.map(upgrade => ({ ...upgrade, owned: 2 })));
+    const before = game.serializeState();
+    const exported = persistence.exportSave();
+
+    vi.setSystemTime(NOW + 3600_000);
+    game.coins.set(1);
+    expect(persistence.importSave(persistence.readExport(exported)!)).toBe(true);
+    window.dispatchEvent(new Event('beforeunload'));
+
+    expect(reload).toHaveBeenCalled();
+    expect(restart().game.serializeState()).toEqual(before);
+  });
+
+  it('rejects invalid import strings', () => {
+    const { persistence } = start();
+
+    for (const text of ['', 'not base64!', btoa('{}'), btoa('hello')]) {
+      expect(persistence.readExport(text)).toBeNull();
+    }
   });
 
   it('runs without storage', () => {
