@@ -28,10 +28,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "outputMode": "static",
-            "security": {
-              "allowedHosts": []
-            }
+            "baseHref": "./"
           },
           "configurations": {
             "production": {
